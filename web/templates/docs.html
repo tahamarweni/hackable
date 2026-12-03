@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Docs · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap docs">
+  <aside class="docs-nav">
+    <a href="#start">Getting started</a>
+    <a href="#api">HTTP API</a>
+    <a href="#about">About</a>
+    <a href="#contributing">Contributing</a>
+    <a href="#sponsors">Sponsors</a>
+  </aside>
+  <div class="docs-body">
+    <h1 id="start">Documentation</h1>
+    <p class="lead dim">Cascade Mirror serves open-source packages straight from a global edge network. No account needed to pull.</p>
+
+    <h2>Pulling a package</h2>
+    <p class="dim">Every mirrored asset is available over HTTPS at a stable, versioned URL:</p>
+    <pre class="code">GET https://cdn.cascade-mirror.net/&lt;package&gt;@&lt;version&gt;/dist/&lt;file&gt;</pre>
+
+    <h2 id="api">HTTP API</h2>
+    <p class="dim">Search the catalog programmatically:</p>
+    <pre class="code">GET /packages?q=&lt;query&gt;        # search
+GET /package/&lt;name&gt;            # package metadata
+GET /healthz                   # health probe → {"status":"ok"}</pre>
+    <p class="dim small">Rate limits apply to the write endpoints only. Read traffic is never throttled.</p>
+
+    <h2 id="about">About the project</h2>
+    <p class="dim">Cascade Mirror is run by a small volunteer collective. We keep infrastructure lean and costs low so the mirror stays free. Staff tooling lives behind the <a href="/login" class="link">console</a>.</p>
+
+    <h2 id="contributing">Contributing</h2>
+    <p class="dim">Found a broken or out-of-date mirror? Open a report and our moderators will re-sync it.</p>
+
+    <h2 id="sponsors">Sponsors</h2>
+    <div class="sponsors">
+      <span class="sp">northwind labs</span><span class="sp">bytegrove</span><span class="sp">helios cdn</span><span class="sp">openstack fund</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

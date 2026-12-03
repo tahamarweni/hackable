@@ -1,0 +1,40 @@
+#!/bin/bash
+# cloud-init provisioning for ci-worker (runs as root at boot, no internet needed)
+set -e
+
+# --- foothold user 'deploy' (attacker SSHes in with the stolen key) ---------
+id deploy &>/dev/null || useradd -m -s /bin/bash deploy
+install -d -m700 -o deploy -g deploy /home/deploy/.ssh
+cat > /home/deploy/.ssh/authorized_keys <<'PUBKEY'
+${deploy_pubkey}
+PUBKEY
+chown deploy:deploy /home/deploy/.ssh/authorized_keys
+chmod 600 /home/deploy/.ssh/authorized_keys
+
+# --- root flag --------------------------------------------------------------
+echo "${root_flag}" > /root/root.txt
+chmod 600 /root/root.txt
+
+# --- PRIVESC (primary): world-writable script run by a root cron ------------
+mkdir -p /opt/cascade
+cat > /opt/cascade/sync.sh <<'EOF'
+#!/bin/bash
+echo "[$(date -u)] sync ok" >> /var/log/cascade-sync.log
+EOF
+chmod 777 /opt/cascade/sync.sh
+cat > /etc/cron.d/cascade-sync <<'EOF'
+* * * * * root /opt/cascade/sync.sh
+EOF
+chmod 644 /etc/cron.d/cascade-sync
+touch /var/log/cascade-sync.log && chmod 666 /var/log/cascade-sync.log
+
+# --- PRIVESC (alt / low-hanging fruit): sudo NOPASSWD tar (GTFOBins) ---------
+echo 'deploy ALL=(root) NOPASSWD: /usr/bin/tar' > /etc/sudoers.d/deploy-ci
+chmod 440 /etc/sudoers.d/deploy-ci
+
+# believable breadcrumb
+cat > /home/deploy/notes.txt <<'EOF'
+build runner box. package sync cron handles mirror refresh.
+ask mreynolds before touching /opt/cascade.
+EOF
+chown deploy:deploy /home/deploy/notes.txt

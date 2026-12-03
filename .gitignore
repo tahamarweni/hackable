@@ -1,0 +1,30 @@
+# ---- Secrets / keys (NEVER commit) ----
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+deploy/terraform/*.pem
+
+# ---- Terraform ----
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+deploy/terraform/.build/
+crash.log
+crash.*.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+web/.venv/
+web/cascade.db
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

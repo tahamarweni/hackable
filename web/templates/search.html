@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Packages · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap narrowpage">
+  <div class="page-head"><h1>Package catalog</h1><p class="dim">Search the mirror. Results update as packages sync.</p></div>
+  <form class="search-bar wide" action="/packages" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search packages…" autocomplete="off" autofocus>
+    <button>Search</button>
+  </form>
+
+  {% if not q %}
+    <div class="chips">
+      <span class="chip-lbl dim small">Popular:</span>
+      {% for p in popular %}<a class="chip" href="/packages?q={{ p.name }}">{{ p.name }}</a>{% endfor %}
+    </div>
+  {% endif %}
+
+  {% if error %}<div class="error-box">{{ error }}</div>{% endif %}
+
+  {% if q and not error %}
+    <div class="result-meta dim small">{{ results|length }} result(s) for “{{ q }}”</div>
+    <div class="result-list">
+      {% for r in results %}
+      <a class="result" href="/package/{{ r[0] }}">
+        <div class="result-main">
+          <div class="result-name mono accent">{{ r[0] }}</div>
+          <div class="result-desc dim">by {{ r[2] }} · {{ r[4] }}</div>
+        </div>
+        <div class="result-side"><span class="mono">{{ r[1] }}</span><span class="dim small">{{ r[3] }} dl</span></div>
+      </a>
+      {% else %}
+      <div class="empty dim">No packages matched “{{ q }}”. Try another name.</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

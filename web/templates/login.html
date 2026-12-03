@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="auth">
+  <div class="auth-card">
+    <div class="logo-lg">≋</div>
+    <h2>Staff console</h2>
+    <p class="dim small">Sign in with your Cascade Collective account.</p>
+    {% if error %}<div class="error-box">{{ error }}</div>{% endif %}
+    <form method="post" class="form">
+      <label>Username</label>
+      <input name="username" autocomplete="off" placeholder="first.last" required>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button class="btn full">Sign in</button>
+    </form>
+    <p class="dim xs" style="margin-top:16px">Access is limited to collective members. Contact an admin for an invite.</p>
+  </div>
+</section>
+{% endblock %}

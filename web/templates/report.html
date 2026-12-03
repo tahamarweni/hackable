@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Report an issue · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap narrowpage">
+  <div class="page-head"><h1>Report a broken package</h1><p class="dim">Tell us what's wrong and a moderator will re-sync it.</p></div>
+  {% if saved %}<div class="ok-box">✓ Thanks — our moderation team will review this shortly.</div>{% endif %}
+  <form method="post" class="form card-form">
+    <label>Package name</label>
+    <input name="package" placeholder="e.g. jquery-legacy" required>
+    <label>What's wrong?</label>
+    <textarea name="message" rows="5" placeholder="Describe the issue…" required></textarea>
+    <label>Your handle (optional)</label>
+    <input name="reporter" placeholder="anonymous">
+    <button class="btn">Submit report</button>
+  </form>
+  <p class="dim small">Reports are triaged by the Cascade moderation team in the staff console.</p>
+</section>
+{% endblock %}

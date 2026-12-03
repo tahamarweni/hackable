@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Console · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap console">
+  <div class="console-head">
+    <div><h1>Operations console</h1><p class="dim">Signed in as <b class="mono">{{ session.get('user') }}</b> · {{ session.get('role') }}</p></div>
+    <a href="/admin/reports" class="pill ghost">Moderation queue</a>
+  </div>
+
+  <div class="console-stats">
+    <div class="cstat"><div class="cstat-num">{{ stats.packages }}</div><div class="cstat-lbl">Packages</div></div>
+    <div class="cstat"><div class="cstat-num">{{ stats.open_reports }}</div><div class="cstat-lbl">Open reports</div></div>
+    <div class="cstat"><div class="cstat-num">{{ stats.staff }}</div><div class="cstat-lbl">Staff accounts</div></div>
+    <div class="cstat"><div class="cstat-num mono">#7781</div><div class="cstat-lbl">Last sync build</div></div>
+  </div>
+
+  <div class="console-grid">
+    <div class="card">
+      <h3>Upstream mirror · health check</h3>
+      <p class="dim small">Verify connectivity to an upstream mirror host before scheduling a re-sync.</p>
+      <form method="post" action="/admin/upstream" class="inline-form">
+        <input name="host" placeholder="mirror-eu-1.internal" value="{{ host or '' }}" pattern="[A-Za-z0-9._\-]+" title="hostname or IP">
+        <button class="btn sm">Run check</button>
+      </form>
+      {% if result is not none %}<pre class="console-out">{{ result }}</pre>{% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Sync queue</h3>
+      <ul class="kv">
+        <li><span>Pending re-syncs</span><b>{{ stats.open_reports }}</b></li>
+        <li><span>Edge propagation</span><b class="ok2">healthy</b></li>
+        <li><span>Pipeline build</span><b class="mono">#7781 · ok</b></li>
+        <li><span>Last full sync</span><b class="mono">03:40 UTC</b></li>
+      </ul>
+      <a href="/status" class="link small">View public status →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Status · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap narrowpage">
+  <div class="status-banner">
+    <span class="status-dot"></span>
+    <div><h1>All systems operational</h1><p class="dim">Uptime over the last 90 days: {{ uptime }} days tracked.</p></div>
+  </div>
+  <div class="status-list">
+    {% for name, state in components %}
+    <div class="status-row">
+      <span>{{ name|safe }}</span>
+      <span class="status-ok"><span class="status-dot sm"></span>{{ state }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="uptime-bars">
+    {% for i in range(90) %}<span class="ub {{ 'bad' if i in [37,61] else '' }}"></span>{% endfor %}
+  </div>
+  <p class="small dim">Incidents are posted here first. Subscribe via the <a href="/docs#api" class="link">webhooks API</a>.</p>
+</section>
+{% endblock %}

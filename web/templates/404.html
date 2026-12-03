@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap errpage">
+  <div class="err-code mono">{{ code }}</div>
+  <h1>{{ msg }}</h1>
+  <p class="dim">Head back to the <a href="/" class="link">homepage</a> or browse the <a href="/packages" class="link">catalog</a>.</p>
+</section>
+{% endblock %}

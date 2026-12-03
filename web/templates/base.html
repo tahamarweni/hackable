@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cascade Mirror — the open package & CDN mirror{% endblock %}</title>
+  <meta name="description" content="Cascade Mirror is a free, community-funded CDN and package mirror. Fast, global, no rate limits.">
+  <link rel="icon" href="{{ assets_base }}/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ assets_base }}/css/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="logo">≋</span> cascade<span class="brand-dim">mirror</span></a>
+      <nav class="nav-links">
+        <a href="/packages">Packages</a>
+        <a href="/docs">Docs</a>
+        <a href="/status">Status</a>
+        <a href="/report">Report an issue</a>
+        {% if session.get('user') %}
+          <a href="/admin">Console</a>
+          <a href="/logout" class="pill ghost">Sign out</a>
+        {% else %}
+          <a href="/login" class="pill">Staff sign in</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="brand"><span class="logo">≋</span> cascade<span class="brand-dim">mirror</span></div>
+        <p class="dim small">A free, community-funded CDN &amp; package mirror.<br>Operated by the Cascade Collective.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>Product</h5><a href="/packages">Browse packages</a><a href="/docs">Documentation</a><a href="/status">System status</a></div>
+        <div><h5>Project</h5><a href="/docs#about">About</a><a href="/report">Report an issue</a><a href="/docs#api">API</a></div>
+        <div><h5>Community</h5><a href="/docs#contributing">Contributing</a><a href="/docs#sponsors">Sponsors</a><a href="/login">Staff</a></div>
+      </div>
+    </div>
+    <div class="foot-base dim small">© 2024 Cascade Collective · Mirrored content belongs to its authors · <span class="mono">status: operational</span></div>
+  </footer>
+  <script src="{{ assets_base }}/js/app.js"></script>
+</body>
+</html>

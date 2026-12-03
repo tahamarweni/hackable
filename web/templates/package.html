@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap narrowpage">
+  <a href="/packages" class="link small">← back to catalog</a>
+  <div class="pkg-detail">
+    <div class="pkg-head">
+      <h1 class="mono">{{ p.name }}</h1>
+      <span class="ver-badge mono">v{{ p.version }}</span>
+    </div>
+    <p class="lead dim">{{ p.description }}</p>
+    <div class="install-box">
+      <span class="dim small">Pull from the mirror</span>
+      <code class="mono">https://cdn.cascade-mirror.net/{{ p.name }}@{{ p.version }}/dist/{{ p.name }}.min.js</code>
+    </div>
+    <div class="meta-grid">
+      <div><div class="lbl">Author</div><div>{{ p.author }}</div></div>
+      <div><div class="lbl">License</div><div>{{ p.license }}</div></div>
+      <div><div class="lbl">Size</div><div>{{ p.size_kb }} KB</div></div>
+      <div><div class="lbl">Downloads</div><div>{{ "{:,}".format(p.downloads) }}</div></div>
+      <div><div class="lbl">Last sync</div><div class="mono">{{ p.last_sync }}</div></div>
+      <div><div class="lbl">Status</div><div><span class="ok">synced</span></div></div>
+    </div>
+    <p class="small dim">Something wrong with this mirror? <a href="/report" class="link">Report an issue →</a></p>
+  </div>
+</section>
+{% endblock %}

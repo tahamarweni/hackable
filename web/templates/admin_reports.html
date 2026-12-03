@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Moderation · Cascade Mirror{% endblock %}
+{% block body %}
+<section class="wrap console">
+  <div class="console-head"><div><h1>Moderation queue</h1><p class="dim">Community-submitted package reports</p></div>
+    <a href="/admin" class="pill ghost">← Console</a></div>
+  <div class="mod-list">
+    {% for r in reports %}
+    <div class="mod-item">
+      <div class="mod-top"><span class="mono accent">{{ r.package }}</span><span class="dim small">{{ r.reporter }} · {{ r.created }}</span></div>
+      {# moderation preview renders submitted text unescaped -> stored XSS #}
+      <div class="mod-msg">{{ r.message | safe }}</div>
+    </div>
+    {% else %}
+    <div class="empty dim">No reports in the queue.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

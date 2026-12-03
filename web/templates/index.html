@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div class="hero-wrap">
+    <div class="hero-text">
+      <div class="tag">◍ 14 edge nodes · 99.98% uptime</div>
+      <h1>The open mirror for the<br>libraries the internet forgot.</h1>
+      <p>Free, fast, community-funded CDN &amp; package mirror. Pull any version, from anywhere, with no rate limits.</p>
+      <form class="search-bar" action="/packages" method="get">
+        <input name="q" placeholder="Search {{ "{:,}".format(total * 152340) }}+ packages…  e.g. jquery-legacy" autocomplete="off">
+        <button>Search</button>
+      </form>
+      <div class="hero-sub dim small">Trusted by independent projects in 40+ countries · <a href="/docs" class="link">read the docs →</a></div>
+    </div>
+    <div class="hero-panel">
+      <div class="map-panel">
+        <div class="map-head">GLOBAL MIRROR NETWORK <span class="live">● LIVE</span></div>
+        <svg viewBox="0 0 320 150" class="map-svg">
+          {% for x,y in [(40,45),(70,55),(95,40),(150,50),(165,38),(185,70),(210,55),(250,60),(275,45),(120,95),(230,100),(60,100),(290,90),(140,30)] %}
+            <circle cx="{{x}}" cy="{{y}}" r="2.5" class="node"/><circle cx="{{x}}" cy="{{y}}" r="2.5" class="ping"/>
+          {% endfor %}
+        </svg>
+        <div class="map-foot"><span id="req-counter">4,210,884</span> requests served today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="wrap stats">
+    <div class="stat"><div class="stat-num" data-count="{{ total * 152340 }}">—</div><div class="stat-lbl">Packages mirrored</div></div>
+    <div class="stat"><div class="stat-num">4.21M</div><div class="stat-lbl">Requests / 24h</div></div>
+    <div class="stat"><div class="stat-num">88.4 TB</div><div class="stat-lbl">Served / 24h</div></div>
+    <div class="stat"><div class="stat-num">14</div><div class="stat-lbl">Edge nodes</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="panel">
+    <div class="panel-head"><h2>Popular right now</h2><a href="/packages" class="link">Browse all →</a></div>
+    <table class="pkg-table">
+      <thead><tr><th>Package</th><th>Version</th><th>Author</th><th>Downloads</th><th>Last sync</th><th></th></tr></thead>
+      <tbody>
+        {% for p in packages %}
+        <tr>
+          <td><a class="mono accent" href="/package/{{ p.name }}">{{ p.name }}</a></td>
+          <td class="mono">{{ p.version }}</td>
+          <td class="dim">{{ p.author }}</td>
+          <td>{{ "{:,}".format(p.downloads) }}</td>
+          <td class="dim mono">{{ p.last_sync }}</td>
+          <td><span class="ok">synced</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature"><div class="fi">⚡</div><h3>No rate limits</h3><p class="dim">Pull as much as you need. We never throttle open-source traffic.</p></div>
+    <div class="feature"><div class="fi">🌍</div><h3>Global edge</h3><p class="dim">14 points of presence keep every asset close to your users.</p></div>
+    <div class="feature"><div class="fi">🔎</div><h3>Every version</h3><p class="dim">We mirror the full history, not just the latest tag.</p></div>
+  </div>
+</section>
+{% endblock %}

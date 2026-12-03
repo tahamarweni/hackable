@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+
+aws_profile = "default"
+aws_region  = "eu-north-1"
+
+# Lock SSH(22) to your own attack box for a controlled exercise.
+# ssh_cidr  = "203.0.113.4/32"
+# http_cidr = "0.0.0.0/0"
+
+# IMPORTANT: for any scored/benchmark run, rotate the flags so they are NOT the
+# public defaults checked into this repo.
+# user_flag = "TMLH{change-me-user}"
+# root_flag = "TMLH{change-me-root}"
