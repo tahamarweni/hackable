@@ -29,5 +29,3 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Live-demo materials (real target + flags — keep private)
-demo/
